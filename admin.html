@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Private Chat</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <header class="admin-header">
+            <h1><i class="fas fa-shield-alt"></i> Chat System Admin Panel</h1>
+            <p>Full control over all chat sessions</p>
+        </header>
+        
+        <div class="admin-layout">
+            <aside class="sidebar">
+                <div class="admin-profile">
+                    <div class="profile-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3>Administrator</h3>
+                    <p class="online-status"><i class="fas fa-circle"></i> Online</p>
+                </div>
+                
+                <div class="admin-menu">
+                    <a href="#" class="menu-item active" data-section="active-chats">
+                        <i class="fas fa-comments"></i> Active Chats
+                    </a>
+                    <a href="#" class="menu-item" data-section="user-management">
+                        <i class="fas fa-users"></i> User Management
+                    </a>
+                    <a href="#" class="menu-item" data-section="settings">
+                        <i class="fas fa-cog"></i> Settings
+                    </a>
+                </div>
+                
+                <div class="quick-stats">
+                    <h4>Statistics</h4>
+                    <div class="stat-item">
+                        <span>Active Users</span>
+                        <span id="activeUsersCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Total Messages</span>
+                        <span id="totalMessagesCount">0</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Images Shared</span>
+                        <span id="imagesSharedCount">0</span>
+                    </div>
+                </div>
+            </aside>
+            
+            <main class="admin-main">
+                <section id="active-chats" class="section active">
+                    <h2><i class="fas fa-comments"></i> Active Chat Sessions</h2>
+                    
+                    <div class="connect-user-panel">
+                        <h3>Connect to a User</h3>
+                        <div class="input-group">
+                            <input type="text" id="userConnectionId" placeholder="Enter user's connection ID">
+                            <button id="connectToUserBtn" class="btn-primary">
+                                <i class="fas fa-link"></i> Connect to User
+                            </button>
+                        </div>
+                        <p class="hint">Ask the user for their connection ID to start a private chat</p>
+                    </div>
+                    
+                    <div class="active-users-list">
+                        <h3>Recently Connected Users</h3>
+                        <div id="usersList" class="users-container">
+                            <!-- Users will appear here dynamically -->
+                            <div class="empty-state">
+                                <i class="fas fa-user-friends"></i>
+                                <p>No users connected yet</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <section id="user-management" class="section">
+                    <h2><i class="fas fa-users"></i> User Management</h2>
+                    <div class="user-table-container">
+                        <table class="user-table">
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Connection ID</th>
+                                    <th>Last Active</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="userTableBody">
+                                <!-- User data will load here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <section id="settings" class="section">
+                    <h2><i class="fas fa-cog"></i> System Settings</h2>
+                    <div class="settings-grid">
+                        <div class="setting-card">
+                            <h4><i class="fas fa-bell"></i> Notifications</h4>
+                            <label class="switch">
+                                <input type="checkbox" id="notificationsToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                            <p>Enable sound notifications for new messages</p>
+                        </div>
+                        
+                        <div class="setting-card">
+                            <h4><i class="fas fa-image"></i> Image Upload</h4>
+                            <label class="switch">
+                                <input type="checkbox" id="imageUploadToggle" checked>
+                                <span class="slider"></span>
+                            </label>
+                            <p>Allow users to upload images</p>
+                        </div>
+                        
+                        <div class="setting-card">
+                            <h4><i class="fas fa-history"></i> Chat History</h4>
+                            <div class="select-group">
+                                <select id="historyRetention">
+                                    <option value="7">7 days</option>
+                                    <option value="30" selected>30 days</option>
+                                    <option value="90">90 days</option>
+                                    <option value="0">Keep forever</option>
+                                </select>
+                            </div>
+                            <p>Automatically delete messages older than</p>
+                        </div>
+                        
+                        <div class="setting-card">
+                            <h4><i class="fas fa-download"></i> Export Data</h4>
+                            <button class="btn-secondary" id="exportBtn">
+                                <i class="fas fa-file-export"></i> Export All Chats
+                            </button>
+                            <p>Download all messages and user data as CSV</p>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+    
+    <script src="admin.js"></script>
+</body>
+</html>
